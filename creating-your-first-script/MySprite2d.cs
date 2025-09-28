@@ -13,6 +13,21 @@ public partial class MySprite2d : Sprite2D
 	private float _angularSpeed = Mathf.Pi;
 	
 	/*
+	* For custom signals
+	* https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html#custom-signals
+	*/
+	public override void _Ready()
+	{
+		var timer = GetNode<Timer>("Timer");
+		timer.Timeout += OnTimerTimeout;
+	}
+	
+	private void OnTimerTimeout()
+	{
+		Visible = !Visible;
+	}
+	
+	/*
 	* We can use the _process() virtual function of the Node class. 
 	* If you define it in any class that extends the Node class, like Sprite2D, 
 	* Godot will call the function every frame and pass it an argument named delta, 
@@ -20,25 +35,13 @@ public partial class MySprite2d : Sprite2D
 	*/
 	public override void _Process(double delta)
 	{
-		var direction = 0;
-		if (Input.IsActionPressed("ui_left"))
-		{
-			direction = -1;
-		}
-		if (Input.IsActionPressed("ui_right"))
-		{
-			direction = 1;
-		}
-		
-		Rotation += _angularSpeed * direction * (float)delta;
-		
-		// Add Movement/Velocity only with User Input
-		var velocity = Vector2.Zero;
-		if (Input.IsActionPressed("ui_up"))
-		{
-			velocity = Vector2.Up.Rotated(Rotation) * _speed;
-		}
-
+		Rotation += _angularSpeed * (float)delta;
+		var velocity = Vector2.Up.Rotated(Rotation) * _speed;
 		Position += velocity * (float)delta;
+	}
+	
+	private void OnButtonPressed()
+	{
+		SetProcess(!IsProcessing());
 	}
 }
