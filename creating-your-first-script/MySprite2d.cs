@@ -32,6 +32,7 @@ public partial class MySprite2d : Sprite2D
 		
 		Rotation += _angularSpeed * direction * (float)delta;
 		
+		// Add Movement/Velocity only with User Input
 		var velocity = Vector2.Zero;
 		if (Input.IsActionPressed("ui_up"))
 		{
